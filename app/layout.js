@@ -1,17 +1,17 @@
 import './globals.css'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Playfair_Display, Lora } from 'next/font/google'
 
-const inter = Inter({
+const lora = Lora({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-lora',
   display: 'swap',
 })
 
-const spaceGrotesk = Space_Grotesk({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-playfair',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800', '900'],
 })
 
 export const metadata = {
@@ -27,8 +27,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang="en" className={`${lora.variable} ${playfair.variable}`}>
+      <body className="antialiased">
+        <a href="#services" className="skip-link">Skip to content</a>
+        {children}
+      </body>
     </html>
   )
 }

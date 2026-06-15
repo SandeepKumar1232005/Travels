@@ -2,126 +2,139 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, MapPin, Shield, Clock } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+
+function useCountUp(target, duration = 2000) {
+  const [count, setCount] = useState(0)
+  const [started, setStarted] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting && !started) setStarted(true) },
+      { threshold: 0.5 }
+    )
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [started])
+
+  useEffect(() => {
+    if (!started) return
+    const start = Date.now()
+    const timer = setInterval(() => {
+      const p = Math.min((Date.now() - start) / duration, 1)
+      setCount(Math.floor((1 - Math.pow(1 - p, 3)) * target))
+      if (p >= 1) clearInterval(timer)
+    }, 16)
+    return () => clearInterval(timer)
+  }, [started, target, duration])
+
+  return { count, ref }
+}
 
 const stats = [
-  { icon: MapPin, value: '50+', label: 'Cities Covered' },
-  { icon: Shield, value: '10K+', label: 'Safe Rides' },
-  { icon: Clock, value: '24/7', label: 'Available' },
+  { icon: MapPin, value: 50, suffix: '+', label: 'Cities Covered' },
+  { icon: Shield, value: 10, suffix: 'K+', label: 'Safe Rides' },
+  { icon: Clock, value: 24, suffix: '/7', label: 'Available' },
 ]
+
+function AnimatedStat({ stat }) {
+  const Icon = stat.icon
+  const { count, ref } = useCountUp(stat.value)
+
+  return (
+    <div ref={ref} className="flex items-center gap-3">
+      <div className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center">
+        <Icon size={20} className="text-yellow-400" />
+      </div>
+      <div>
+        <p className="text-2xl font-bold tabular-nums">{count}{stat.suffix}</p>
+        <p className="text-xs text-gray-500">{stat.label}</p>
+      </div>
+    </div>
+  )
+}
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
-      {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80')",
-        }}
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1920&q=80')" }}
       />
+      <div className="absolute inset-0 bg-black/75" />
+      <div className="absolute top-1/3 right-1/3 w-80 h-80 bg-yellow-400/5 rounded-full blur-[120px]" />
 
-      {/* Overlay Gradients */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/50" />
-
-      {/* Decorative Elements */}
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-yellow-400/10 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-1/4 left-1/4 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '3s' }} />
-
-      {/* Content */}
       <div className="relative z-10 max-w-5xl mx-auto text-center">
-        {/* Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 rounded-full px-5 py-2 mb-8"
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-8"
         >
-          <span className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse" />
-          <span className="text-yellow-400 text-sm font-medium tracking-wide">
+          <span className="w-1.5 h-1.5 bg-yellow-400 rounded-full" />
+          <span className="text-yellow-400 text-xs font-medium tracking-wide">
             Trusted Travel Partner Since 2015
           </span>
         </motion.div>
 
-        {/* Heading */}
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.05] tracking-tight"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.1] tracking-tight"
         >
           Your Trusted
           <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 animate-gradient">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-500">
             Travel Partner
           </span>
         </motion.h1>
 
-        {/* Subtitle */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-6 text-lg md:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-5 text-base md:text-lg text-gray-400 max-w-lg mx-auto leading-relaxed"
         >
           Premium airport pickups, outstation trips, family tours, and a
           trusted driver network — all across Tamil Nadu.
         </motion.p>
 
-        {/* CTA Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-12 flex justify-center gap-4 flex-wrap"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-8 flex justify-center gap-3 flex-wrap"
         >
           <a
             href="https://wa.me/919999999999"
             id="hero-book-whatsapp"
-            className="group relative bg-gradient-to-r from-yellow-400 to-amber-500 text-black px-8 py-4 rounded-2xl font-bold text-lg hover:shadow-2xl hover:shadow-yellow-400/30 hover:scale-105 transition-all duration-300 flex items-center gap-3 overflow-hidden"
+            className="bg-yellow-400 text-black px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-yellow-300 transition-colors duration-200 flex items-center gap-2"
           >
-            <span className="relative z-10">Book on WhatsApp</span>
-            <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform" />
-            <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            Book on WhatsApp
+            <ArrowRight size={16} />
           </a>
-
           <a
             href="#services"
             id="hero-explore-services"
-            className="group border border-white/20 backdrop-blur-sm px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-white hover:text-black hover:border-white transition-all duration-300 flex items-center gap-3"
+            className="border border-white/25 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition-colors duration-200 flex items-center gap-2"
           >
             Explore Services
-            <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
           </a>
         </motion.div>
 
-        {/* Stats */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-24 flex justify-center gap-8 md:gap-16 flex-wrap"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mt-14 flex justify-center gap-10 md:gap-14 flex-wrap"
         >
-          {stats.map((stat) => {
-            const Icon = stat.icon
-            return (
-              <div key={stat.label} className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                  <Icon size={22} className="text-yellow-400" />
-                </div>
-                <div className="text-left">
-                  <p className="text-2xl font-bold">{stat.value}</p>
-                  <p className="text-sm text-gray-400">{stat.label}</p>
-                </div>
-              </div>
-            )
-          })}
+          {stats.map((stat) => <AnimatedStat key={stat.label} stat={stat} />)}
         </motion.div>
       </div>
 
-      {/* Bottom Gradient Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black to-transparent" />
     </section>
   )
 }

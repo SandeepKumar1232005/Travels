@@ -1,76 +1,60 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Send, MapPin, Navigation, User, Phone, Calendar, MessageSquare } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Send, MapPin, Navigation, User, Phone, Calendar, MessageSquare, CheckCircle, X } from 'lucide-react'
 
 export default function BookingForm() {
   const [form, setForm] = useState({
-    name: '',
-    pickup: '',
-    destination: '',
-    phone: '',
-    date: '',
-    tripType: 'one-way',
+    name: '', pickup: '', destination: '', phone: '', date: '', tripType: 'one-way',
   })
-
   const [focused, setFocused] = useState(null)
+  const [showToast, setShowToast] = useState(false)
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
   const handleSubmit = (e) => {
     e.preventDefault()
-
     const message = `🚕 *New Booking Request*%0A%0A👤 Name: ${form.name}%0A📍 Pickup: ${form.pickup}%0A🏁 Destination: ${form.destination}%0A📞 Phone: ${form.phone}%0A📅 Date: ${form.date}%0A🔄 Trip: ${form.tripType}`
-
     window.open(`https://wa.me/919999999999?text=${message}`)
+    setShowToast(true)
+    setTimeout(() => setShowToast(false), 4000)
+    setForm({ name: '', pickup: '', destination: '', phone: '', date: '', tripType: 'one-way' })
   }
 
-  const inputClasses = (fieldName) =>
-    `w-full pl-12 pr-4 py-4 rounded-2xl bg-white/[0.03] border transition-all duration-300 text-white placeholder-gray-500 outline-none ${
-      focused === fieldName
-        ? 'border-yellow-400/60 bg-yellow-400/5 shadow-lg shadow-yellow-400/5'
-        : 'border-white/10 hover:border-white/20'
+  const inputClass = (field) =>
+    `w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/5 border text-sm text-white placeholder-gray-500 outline-none transition-all duration-200 ${
+      focused === field
+        ? 'border-yellow-400/50 bg-yellow-400/5'
+        : 'border-white/15 hover:border-white/25'
     }`
 
   return (
-    <section id="booking" className="relative py-40 px-6">
-      {/* Background Accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-yellow-400/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-3xl mx-auto relative z-10">
+    <section id="booking" className="py-24 px-6">
+      <div className="max-w-3xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="bg-white/[0.03] border border-white/10 rounded-[2rem] p-10 md:p-16 backdrop-blur-sm"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5 }}
+          className="bg-white/5 border border-white/10 rounded-2xl p-7 md:p-10"
         >
-          {/* Header */}
-          <div className="text-center mb-16">
-            <span className="text-yellow-400 text-sm font-semibold uppercase tracking-widest">
-              Easy Booking
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold mt-3">
-              Book Your Ride
-            </h2>
-            <p className="mt-3 text-gray-400">
-              Fill in the details and we&apos;ll connect with you on WhatsApp instantly.
-            </p>
+          <div className="text-center mb-8">
+            <span className="text-yellow-400 text-xs font-semibold uppercase tracking-widest">Easy Booking</span>
+            <h2 className="text-3xl md:text-4xl font-bold mt-2">Book Your Ride</h2>
+            <p className="mt-2 text-gray-500 text-sm">Fill in details and we&apos;ll connect on WhatsApp.</p>
           </div>
 
-          {/* Trip Type Selector */}
-          <div className="flex gap-6 mb-12 bg-white/[0.03] rounded-2xl p-1.5 border border-white/10">
+          {/* Trip Type */}
+          <div className="flex gap-1 mb-6 bg-white/5 rounded-xl p-1 border border-white/10">
             {['one-way', 'round-trip', 'rental'].map((type) => (
               <button
                 key={type}
                 type="button"
                 onClick={() => setForm({ ...form, tripType: type })}
-                className={`flex-1 py-4 rounded-xl text-sm font-semibold capitalize transition-all duration-300 ${
+                className={`flex-1 py-2.5 rounded-lg text-xs font-semibold capitalize transition-all duration-200 ${
                   form.tripType === type
-                    ? 'bg-yellow-400 text-black shadow-lg shadow-yellow-400/20'
+                    ? 'bg-yellow-400 text-black'
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -79,109 +63,70 @@ export default function BookingForm() {
             ))}
           </div>
 
-          {/* Form */}
-          <form className="space-y-8" onSubmit={handleSubmit}>
-            {/* Name */}
-            <div className="relative">
-              <User size={20} className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-300 ${focused === 'name' ? 'text-yellow-400' : 'text-gray-500'}`} />
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                value={form.name}
-                onChange={handleChange}
-                onFocus={() => setFocused('name')}
-                onBlur={() => setFocused(null)}
-                required
-                className={inputClasses('name')}
-                id="booking-name"
-              />
+          <form className="space-y-4" onSubmit={handleSubmit}>
+            <InputField icon={User} name="name" placeholder="Your Name" value={form.name} onChange={handleChange} focused={focused} setFocused={setFocused} inputClass={inputClass} required />
+
+            <div className="grid md:grid-cols-2 gap-4">
+              <InputField icon={MapPin} name="pickup" placeholder="Pickup Location" value={form.pickup} onChange={handleChange} focused={focused} setFocused={setFocused} inputClass={inputClass} required />
+              <InputField icon={Navigation} name="destination" placeholder="Destination" value={form.destination} onChange={handleChange} focused={focused} setFocused={setFocused} inputClass={inputClass} required />
             </div>
 
-            {/* Pickup & Destination Row */}
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="relative">
-                <MapPin size={20} className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-300 ${focused === 'pickup' ? 'text-yellow-400' : 'text-gray-500'}`} />
-                <input
-                  type="text"
-                  name="pickup"
-                  placeholder="Pickup Location"
-                  value={form.pickup}
-                  onChange={handleChange}
-                  onFocus={() => setFocused('pickup')}
-                  onBlur={() => setFocused(null)}
-                  required
-                  className={inputClasses('pickup')}
-                  id="booking-pickup"
-                />
-              </div>
-              <div className="relative">
-                <Navigation size={20} className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-300 ${focused === 'destination' ? 'text-yellow-400' : 'text-gray-500'}`} />
-                <input
-                  type="text"
-                  name="destination"
-                  placeholder="Destination"
-                  value={form.destination}
-                  onChange={handleChange}
-                  onFocus={() => setFocused('destination')}
-                  onBlur={() => setFocused(null)}
-                  required
-                  className={inputClasses('destination')}
-                  id="booking-destination"
-                />
-              </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <InputField icon={Phone} name="phone" placeholder="Phone Number" type="tel" value={form.phone} onChange={handleChange} focused={focused} setFocused={setFocused} inputClass={inputClass} required />
+              <InputField icon={Calendar} name="date" type="date" value={form.date} onChange={handleChange} focused={focused} setFocused={setFocused} inputClass={inputClass} />
             </div>
 
-            {/* Phone & Date Row */}
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="relative">
-                <Phone size={20} className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-300 ${focused === 'phone' ? 'text-yellow-400' : 'text-gray-500'}`} />
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="Phone Number"
-                  value={form.phone}
-                  onChange={handleChange}
-                  onFocus={() => setFocused('phone')}
-                  onBlur={() => setFocused(null)}
-                  required
-                  className={inputClasses('phone')}
-                  id="booking-phone"
-                />
-              </div>
-              <div className="relative">
-                <Calendar size={20} className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-300 ${focused === 'date' ? 'text-yellow-400' : 'text-gray-500'}`} />
-                <input
-                  type="date"
-                  name="date"
-                  value={form.date}
-                  onChange={handleChange}
-                  onFocus={() => setFocused('date')}
-                  onBlur={() => setFocused(null)}
-                  className={inputClasses('date')}
-                  id="booking-date"
-                />
-              </div>
-            </div>
-
-            {/* Submit */}
             <button
               type="submit"
               id="booking-submit"
-              className="w-full bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold py-4 rounded-2xl hover:shadow-2xl hover:shadow-yellow-400/20 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-3 text-lg"
+              className="w-full bg-yellow-400 text-black font-bold py-3.5 rounded-xl hover:bg-yellow-300 transition-colors duration-200 flex items-center justify-center gap-2 text-sm mt-2"
             >
-              <MessageSquare size={22} />
+              <MessageSquare size={18} />
               Send Booking via WhatsApp
-              <Send size={18} />
             </button>
           </form>
 
-          {/* Trust Note */}
-          <p className="text-center text-gray-500 text-xs mt-6">
-            🔒 Your information is secure and only used for booking purposes.
+          <p className="text-center text-gray-600 text-[11px] mt-5">
+            🔒 Your information is only used for booking purposes.
           </p>
         </motion.div>
       </div>
+
+      {/* Toast */}
+      <AnimatePresence>
+        {showToast && (
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 40 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm"
+          >
+            <CheckCircle size={18} />
+            <span className="font-medium">Booking sent! We&apos;ll confirm on WhatsApp.</span>
+            <button onClick={() => setShowToast(false)} className="text-white/60 hover:text-white ml-1"><X size={14} /></button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
+  )
+}
+
+function InputField({ icon: Icon, name, placeholder, type = 'text', value, onChange, focused, setFocused, inputClass, required }) {
+  return (
+    <div className="relative">
+      <Icon size={16} className={`absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors duration-200 ${focused === name ? 'text-yellow-400' : 'text-gray-500'}`} />
+      <input
+        type={type}
+        name={name}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        onFocus={() => setFocused(name)}
+        onBlur={() => setFocused(null)}
+        required={required}
+        className={inputClass(name)}
+        id={`booking-${name}`}
+      />
+    </div>
   )
 }

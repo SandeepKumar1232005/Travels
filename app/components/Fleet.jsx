@@ -5,150 +5,98 @@ import { Users, Fuel, Settings, Star } from 'lucide-react'
 
 const cars = [
   {
-    name: 'Toyota Etios',
-    type: 'Sedan',
-    seats: '4 Seats',
-    fuel: 'Diesel',
-    transmission: 'Manual',
-    rating: '4.8',
-    price: 'From ₹12/km',
-    image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80',
+    name: 'Toyota Etios', type: 'Sedan', seats: '4 Seats', fuel: 'Diesel',
+    transmission: 'Manual', rating: '4.8', price: 'From ₹12/km',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Toyota_Etios_Sedan_Brazil.jpg/800px-Toyota_Etios_Sedan_Brazil.jpg',
     features: ['AC', 'Music System', 'GPS Tracking'],
   },
   {
-    name: 'Toyota Innova',
-    type: 'SUV',
-    seats: '7 Seats',
-    fuel: 'Diesel',
-    transmission: 'Manual',
-    rating: '4.9',
-    price: 'From ₹16/km',
-    image: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&q=80',
+    name: 'Toyota Innova', type: 'SUV', seats: '7 Seats', fuel: 'Diesel',
+    transmission: 'Manual', rating: '4.9', price: 'From ₹16/km',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Innova_Crysta_2.4_Z_front_right.jpg?width=800',
     features: ['AC', 'Captain Seats', 'Luggage Space'],
   },
   {
-    name: 'Swift Dzire',
-    type: 'Compact Sedan',
-    seats: '4 Seats',
-    fuel: 'Petrol',
-    transmission: 'Manual',
-    rating: '4.7',
-    price: 'From ₹10/km',
-    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800&q=80',
+    name: 'Swift Dzire', type: 'Compact Sedan', seats: '4 Seats', fuel: 'Petrol',
+    transmission: 'Manual', rating: '4.7', price: 'From ₹10/km',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Suzuki_Dzire_1.2_GL%2B_2019.jpg?width=800',
     features: ['AC', 'Fuel Efficient', 'Compact'],
   },
   {
-    name: 'Tempo Traveller',
-    type: 'Mini Bus',
-    seats: '12 Seats',
-    fuel: 'Diesel',
-    transmission: 'Manual',
-    rating: '4.6',
-    price: 'From ₹22/km',
-    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&q=80',
+    name: 'Tempo Traveller', type: 'Mini Bus', seats: '12 Seats', fuel: 'Diesel',
+    transmission: 'Manual', rating: '4.6', price: 'From ₹22/km',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Force_Traveller_in_India.jpg/800px-Force_Traveller_in_India.jpg',
     features: ['AC', 'Push-back Seats', 'Group Travel'],
   },
 ]
 
 export default function Fleet() {
   return (
-    <section id="fleet" className="relative py-40 px-6">
-      {/* Subtle Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
+    <section id="fleet" className="py-24 px-6">
+      <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-24"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-14"
         >
-          <span className="text-yellow-400 text-sm font-semibold uppercase tracking-widest">
-            Our Fleet
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-3">
-            Choose Your Ride
-          </h2>
-          <p className="mt-4 text-gray-400 max-w-xl mx-auto text-lg">
-            Well-maintained vehicles driven by experienced professionals for every type of journey.
+          <span className="text-yellow-400 text-xs font-semibold uppercase tracking-widest">Our Fleet</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2">Choose Your Ride</h2>
+          <p className="mt-3 text-gray-500 max-w-md mx-auto text-sm">
+            Well-maintained vehicles driven by experienced professionals.
           </p>
         </motion.div>
 
-        {/* Vehicle Cards */}
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-5">
           {cars.map((car, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="group relative bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden hover:border-yellow-400/30 transition-all duration-500"
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300"
             >
-              {/* Car Image */}
-              <div className="relative h-64 overflow-hidden">
-                <img
-                  src={car.image}
-                  alt={car.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-                {/* Price Badge */}
-                <div className="absolute top-4 right-4 bg-yellow-400/90 text-black px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-sm">
+              <div className="relative h-52 overflow-hidden">
+                <img src={car.image} alt={car.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                <div className="absolute top-3 right-3 bg-yellow-400 text-black px-3 py-1 rounded-lg text-xs font-bold">
                   {car.price}
                 </div>
-
-                {/* Rating */}
-                <div className="absolute bottom-4 left-4 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                  <Star size={14} className="text-yellow-400 fill-yellow-400" />
-                  <span className="text-sm font-semibold">{car.rating}</span>
+                <div className="absolute bottom-3 left-3 flex items-center gap-1 text-sm">
+                  <Star size={13} className="text-yellow-400 fill-yellow-400" />
+                  <span className="font-medium">{car.rating}</span>
                 </div>
               </div>
 
-              {/* Car Details */}
-              <div className="p-6">
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h3 className="text-2xl font-bold">{car.name}</h3>
-                    <p className="text-gray-400 text-sm mt-1">{car.type}</p>
+              <div className="p-5">
+                <h3 className="text-lg font-bold">{car.name}</h3>
+                <p className="text-xs text-gray-500 mt-0.5">{car.type}</p>
+
+                <div className="flex gap-4 mt-3 mb-4">
+                  <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                    <Users size={13} className="text-yellow-400" />{car.seats}
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                    <Fuel size={13} className="text-yellow-400" />{car.fuel}
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                    <Settings size={13} className="text-yellow-400" />{car.transmission}
                   </div>
                 </div>
 
-                {/* Specs */}
-                <div className="flex gap-4 mb-5">
-                  <div className="flex items-center gap-2 text-sm text-gray-300">
-                    <Users size={16} className="text-yellow-400" />
-                    {car.seats}
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-300">
-                    <Fuel size={16} className="text-yellow-400" />
-                    {car.fuel}
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-300">
-                    <Settings size={16} className="text-yellow-400" />
-                    {car.transmission}
-                  </div>
-                </div>
-
-                {/* Features */}
-                <div className="flex gap-2 flex-wrap">
-                  {car.features.map((feature) => (
-                    <span
-                      key={feature}
-                      className="text-xs bg-white/5 border border-white/10 rounded-full px-3 py-1 text-gray-400"
-                    >
-                      {feature}
+                <div className="flex gap-1.5 flex-wrap mb-4">
+                  {car.features.map((f) => (
+                    <span key={f} className="text-[11px] bg-white/10 border border-white/10 rounded-md px-2.5 py-0.5 text-gray-400">
+                      {f}
                     </span>
                   ))}
                 </div>
 
-                {/* Book Button */}
                 <a
                   href="#booking"
-                  className="mt-6 block w-full text-center bg-white/5 border border-white/10 py-3 rounded-xl font-semibold hover:bg-yellow-400 hover:text-black hover:border-yellow-400 transition-all duration-300"
+                  className="block w-full text-center bg-white/5 border border-white/15 py-2.5 rounded-lg text-sm font-medium hover:bg-yellow-400 hover:text-black hover:border-yellow-400 transition-all duration-200"
                 >
                   Book This Vehicle
                 </a>
